@@ -32,7 +32,7 @@ Most training gives everyone the same course in the same order. People who know 
 | Finishing a course counts as knowing it | Nobody sees the gap until it matters | Shows how likely a right answer is, topic by topic, and checks its own predictions |
 | AI answers everything | The learner stops thinking, and the bill grows with use | Ordinary code picks and checks. The AI coach answers only when asked, within a daily limit |
 
-**Who it could help:** companies that train new engineers, and schools or bootcamps with mixed groups. Today it has one learner, me. A version for teams isn't built, and I can't yet show results for others.
+**Who it could help:** companies that train new engineers, and schools or bootcamps with mixed groups. I built it for my own learning.
 
 ## See it
 
@@ -120,10 +120,5 @@ The code runs in the browser. A failed check shows the input, what was expected 
 The demo page is a small JavaScript copy of the rule that picks questions. I compared it with the app's own rule on 4,000 choices in 250 random sessions, and every choice was the same. The app also counts lessons and written programs, gives topics different weights, and waits days before it asks a known topic again.
 
 </details>
-
-## Limits
-
-- One learner so far: me. I can't yet say how well it works for others.
-- The estimates are about single questions. They don't predict an exam result.
 
 Built with AI coding agents; I set the requirements, made the design decisions and reviewed the results. The source code is private. **A walkthrough is available on request** through my [GitHub profile](https://github.com/yashk3105).
