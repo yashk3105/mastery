@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastery: practice that adapts</title><meta name="description" content="Answer a few Python questions and watch what the app thinks you know, and why it asks the next one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163a42'/%3E%3Cpath d='M6 23l7-6 5 3 8-11' fill='none' stroke='%23f2b45c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>:root{--ink:#f3f6ef;--body:#bfd0cd;--mute:#9ab2b0;--amber:#f2b45c;--live:#7fd6b4;--coral:#ff9079;--blue:#a9c7ff;--plan:#5fa3ab;--line:#2f5e66;--face:#12343d;--well:rgb(12 35 41/.5);color-scheme:dark}
+*{box-sizing:border-box}html{background:#0c2329}
+body{margin:0;min-height:100vh;background:linear-gradient(#163a42,#0c2329);color:var(--body);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 56px}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(30px,5vw,44px);line-height:1.1}h2{font-size:22px;letter-spacing:-.015em}h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}.lead{margin-top:10px;font-size:18px;max-width:62ch}.mute{color:var(--mute);font-size:14.5px}
+a{color:var(--amber);text-underline-offset:3px}code,pre,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+button{font:inherit;min-height:44px;padding:0 18px;border:1px solid #4c777d;border-radius:10px;background:var(--face);color:var(--ink);font-weight:600;cursor:pointer;touch-action:manipulation;transition:background .16s,transform .1s}
+button:hover:not(:disabled){background:#1b4650}button:active:not(:disabled){transform:scale(.98)}button:disabled{cursor:default}
+button.main{background:var(--amber);border-color:var(--amber);color:#1b1405}button.main:hover:not(:disabled){background:#ffc670}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--well);padding:20px;min-width:0}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:15px;display:grid;gap:8px;max-width:75ch}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){main{padding:26px 16px 40px}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.play{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px;margin-top:28px;align-items:start}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top span{color:var(--mute);font-size:14.5px;white-space:nowrap}.why{margin-top:2px}
+pre{margin:16px 0;background:#0a1c21;border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--ink);font-size:15px;line-height:1.55;overflow-x:auto;tab-size:4}
+.opts{display:grid;gap:8px}.opts button{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500;min-height:48px}.opts small{font:500 14px ui-sans-serif,system-ui,sans-serif}.opts .good{border-color:var(--live);background:rgb(127 214 180/.14)}.opts .good small{color:var(--live)}.opts .bad{border-color:var(--coral);background:rgb(255 144 121/.12)}.opts .bad small{color:var(--coral)}
+.told{margin-top:16px;display:grid;gap:8px;color:var(--ink)}.told .t{font-weight:650;font-size:19px;color:var(--live)}.told .t.no{color:var(--coral)}.told p code,.told .plain{color:inherit}.told button{justify-self:start;margin-top:6px}
+.show{animation:in .28s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.know{display:grid;gap:18px;margin-top:18px}.know div.r{display:grid;gap:7px}.know .n{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}.know .n span{color:var(--mute);font-size:14.5px;font-variant-numeric:tabular-nums}.bar{position:relative;height:10px;border-radius:5px;background:#0a1c21;border:1px solid var(--line)}.bar b{position:absolute;inset:-1px auto -1px -1px;width:calc(var(--p)*100%);border-radius:5px;background:var(--live);transition:width .6s cubic-bezier(.2,.8,.3,1),background .3s}.bar.low b{background:var(--amber)}.bar.none b{background:var(--line)}.bar i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:calc(var(--w)*100%);transition:left .6s;opacity:.55}.r.now .n{font-weight:650}.r.now .n::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);align-self:center;margin-right:-4px}.r .n strong{font-weight:inherit;margin-right:auto}
+.path{margin-top:16px}.path svg{display:block;width:100%;height:150px;margin-top:10px}.bots{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){.bots button{flex:1 1 100%}pre{font-size:14.500px}}
+</style></head><body><main>
+<h1>What should you be asked next?</h1>
+<p class="lead">Answer a few Python questions. After each one, the app changes its mind about what you know and picks the next question from that. No AI is involved, only arithmetic.</p>
+<div class="play"><section class="card" id="quiz" aria-live="polite"></section>
+<section class="card"><h2>What it thinks you know</h2><p class="mute">The chance that you'd get a medium question right, for each topic. The thin line is where it was before.</p><div class="know" id="know"></div></section></div>
+<section class="card path"><h2>Your path</h2><p class="mute" id="ptext"></p><svg id="path" role="img" aria-label="The level of each question so far, and whether the answer was right"></svg>
+<div class="bots"><span class="mute">Or let someone else play 12 questions:</span><button data-bot="all">Gets everything right</button><button data-bot="easy">Gets only the easy ones</button><button data-bot="none">Gets everything wrong</button><button id="reset">Start again</button></div></section>
+<footer><p><a href="https://github.com/yashk3105/mastery">About Mastery</a></p>
+<p>These are 36 of the 219 practice questions in the app, and the same rule for choosing them. The app also counts lessons and written programs, and waits days before it asks a known topic again. Nothing you do here is saved or sent anywhere.</p>
+<p>This is a personal project. It isn't connected to, sponsored by or endorsed by any employer, past or present.</p></footer>
+</main>
+<script type="module">
+import { chance, choose, replay } from "./practice.js"; import data from "./questions.js";
+const $ = (id) => document.getElementById(id), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), rich = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"), LEVEL = ["", "Easy", "Medium", "Hard"], name = Object.fromEntries(data.topics.map((t) => [t.id, t.name]));
+let answers = [], next, picked = null, timer = 0;
+const pct = (x) => `${Math.round(x * 100)}%`, beliefs = (list) => { const { by, overall } = replay(data.topics, list); return Object.fromEntries(data.topics.map((t) => [t.id, { p: chance(by[t.id].known + overall, 2), n: by[t.id].n }])); };
+function ask() { picked = null; next = choose(data.topics, data.questions, answers); draw(); }
+function answer(i) { if (picked !== null || !next) return; picked = i; answers.push({ q: next.q, right: i === next.q.answer }); draw(); }
+function draw() {
+  if (!next) $("quiz").innerHTML = `<h2>Time to stop asking</h2><p style="margin:10px 0 16px">Every topic was missed three times in a row. The app now rests them all and sends you back to the lessons, because more questions wouldn't teach anything.</p><button class="main" id="go">Start again</button>`;
+  else {
+    const { q, why, p } = next, done = picked !== null, right = picked === q.answer;
+    $("quiz").innerHTML = `<div class="top"><h2>${name[q.topic]}</h2><span>Question ${answers.length + (done ? 0 : 1)}, ${LEVEL[q.level].toLowerCase()}</span></div><p class="why mute">${why}. It expects you to get this right ${pct(p)} of the time.</p><p style="margin-top:16px;color:var(--ink)">What does this print?</p><pre tabindex="0">${esc(q.code)}</pre><div class="opts">${q.options.map((o, i) => `<button data-i="${i}" ${done ? "disabled" : ""} class="${done && i === q.answer ? "good" : done && i === picked ? "bad" : ""}"><span>${esc(o)}</span>${done && i === q.answer ? "<small>Right</small>" : done && i === picked ? "<small>Your answer</small>" : ""}</button>`).join("")}</div>${done ? `<div class="told show"><p class="t ${right ? "" : "no"}">${right ? "Right" : "Not this one"}</p>${right ? "" : `<p>${rich(q.beliefs[picked])}</p>`}<p>${rich(q.why)}</p><button class="main" id="go">Next question</button></div>` : ""}`;
+    for (const b of $("quiz").querySelectorAll("[data-i]")) b.onclick = () => answer(+b.dataset.i);
+  }
+  const go = $("go"); if (go) { go.onclick = () => (next ? ask() : reset()); if (!timer) go.focus({ preventScroll: true }); }
+  const now = beliefs(answers), was = beliefs(answers.slice(0, -1));
+  if (!$("know").children.length) $("know").innerHTML = data.topics.map((t) => `<div class="r"><div class="n"><strong>${t.name}</strong><span></span></div><div class="bar"><b></b><i></i></div></div>`).join("");
+  [...$("know").children].forEach((r, i) => { const t = data.topics[i], x = now[t.id]; r.classList.toggle("now", next?.q.topic === t.id); r.querySelector("span").textContent = x.n ? `${pct(x.p)}, ${x.n} asked` : "Not asked yet"; const b = r.querySelector(".bar"); b.style.setProperty("--p", x.p); b.style.setProperty("--w", was[t.id].p); b.className = `bar ${!x.n ? "none" : x.p < 0.6 ? "low" : ""}`; });
+  path();
+}
+function path() {
+  const w = $("path").clientWidth || 600, n = Math.max(12, answers.length), X = (i) => 74 + (i + 0.5) * ((w - 80) / n), Y = (l) => 24 + (3 - l) * 48, r = Math.min(8, (w - 80) / n / 2.6); $("path").setAttribute("viewBox", `0 0 ${w} 150`);
+  $("path").innerHTML = [3, 2, 1].map((l) => `<path d="M74 ${Y(l)}H${w}" stroke="var(--line)"/><text x="0" y="${Y(l) + 5}" fill="var(--mute)" font-size="14">${LEVEL[l]}</text>`).join("") + (answers.length > 1 ? `<path d="M${answers.map((a, i) => `${X(i)} ${Y(a.q.level)}`).join("L")}" fill="none" stroke="var(--amber)" stroke-width="1.6" opacity=".6"/>` : "") + answers.map((a, i) => `<circle cx="${X(i)}" cy="${Y(a.q.level)}" r="${r}" ${a.right ? 'fill="var(--amber)"' : 'fill="#10292f" stroke="var(--coral)" stroke-width="2.4"'}><title>${name[a.q.topic]}, ${LEVEL[a.q.level]}: ${a.right ? "right" : "wrong"}</title></circle>`).join("");
+  const right = answers.filter((a) => a.right).length; $("ptext").textContent = answers.length ? `${right} of ${answers.length} right. Filled is right, ringed is wrong. It aims for about 3 in 4.` : "Each question will show here at its level.";
+}
+function reset() { clearInterval(timer); timer = 0; answers = []; ask(); }
+const BOT = { all: () => true, easy: (q) => q.level === 1, none: () => false };
+for (const b of document.querySelectorAll("[data-bot]")) b.onclick = () => { reset(); const f = BOT[b.dataset.bot]; let left = 24; timer = setInterval(() => { if (!next || left-- <= 0) { clearInterval(timer); timer = 0; return; } if (picked !== null) ask(); else answer(f(next.q) ? next.q.answer : (next.q.answer + 1) % 3); }, 420); };
+$("reset").onclick = reset; addEventListener("resize", path); ask(); if (document.activeElement?.id === "go") document.activeElement.blur();
+</script></body></html>

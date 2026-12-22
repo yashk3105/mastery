@@ -1,34 +1,53 @@
-# Mastery
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./images/hero-phone.svg">
+    <img alt="Mastery. Two example learners start with the same questions. One gets everything right and moves up to hard questions. The other gets only the easy ones and is brought back to them." src="./images/hero.svg" width="840">
+  </picture>
+</p>
 
-**A learning app for Python where every answer decides what comes next, and every mistake gets a reason.**
+<p align="center">
+  <a href="https://yashk3105.github.io/mastery/"><strong>Try it live</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#the-problem-it-solves">The problem it solves</a>
+  &nbsp;·&nbsp;
+  <a href="#see-it">See it</a>
+  &nbsp;·&nbsp;
+  <a href="#the-details">The details</a>
+</p>
 
-Mastery is a project by [@yashk3105](https://github.com/yashk3105). It teaches Python and problem solving through short lessons, a notebook that runs in the browser, and practice that adapts to what I get right and wrong.
+Mastery teaches Python through short lessons, a notebook that runs in the browser, and practice that adapts. The two learners in the picture start with the same questions. Then their answers take them to different places.
+
+[Answer a few questions yourself](https://yashk3105.github.io/mastery/) and watch what the app thinks you know, and why it asks the next one. Or let a perfect learner play, and then one who gets everything wrong.
 
 **This is my personal project.** It isn't connected to, sponsored by or endorsed by any employer, past or present.
 
-## Objective
+## The problem it solves
 
-Most practice tools ask everyone the same questions in the same order. Mastery is built around three ideas:
+Most training gives everyone the same course in the same order. People who know the topic sit through it, people who don't get lost, and the report at the end says who finished, not who understood.
 
-- **Ask what will teach the most now.** Questions are picked so that about 3 in 4 go right: hard enough to teach, not so hard that it discourages.
-- **Explain the mistake, not just the answer.** Each wrong option stands for a common misunderstanding and gets its own explanation.
-- **Use AI only where it helps.** Choosing questions, checking code and measuring progress are ordinary code. Claude is a coach that answers only when asked.
+| What goes wrong | What it costs | What Mastery does |
+|---|---|---|
+| Everyone gets the same questions | Paid hours on things people already know | Picks each question for this learner, so that about 3 in 4 go right |
+| "Wrong" is all the feedback there is | The same mistake again, later, in real work | Every wrong option stands for one misunderstanding and gets its own explanation |
+| Finishing a course counts as knowing it | Nobody sees the gap until it matters | Shows how likely a right answer is, topic by topic, and checks its own predictions |
+| AI answers everything | The learner stops thinking, and the bill grows with use | Ordinary code picks and checks. The AI coach answers only when asked, within a daily limit |
 
-Built with AI coding agents; I set the requirements, made the design decisions and reviewed the results.
+**Who it could help:** companies that train new engineers, and schools or bootcamps with mixed groups. Today it has one learner, me. A version for teams isn't built, and I can't yet show results for others.
 
-The source code is private. This page covers the design and the engineering. **A walkthrough is available on request** through my [GitHub profile](https://github.com/yashk3105).
+## See it
 
-| Stack | |
-|---|---|
-| **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS, CodeMirror 6 |
-| **Python in the browser** | Pyodide (WebAssembly), in a sealed frame |
-| **Backend** | Python, FastAPI, PostgreSQL |
-| **Coach** | Claude, with a daily token limit |
-| **Tests** | 140 on the server side, all passing, plus browser checks of the main flows |
+### Watch it run
 
-## Screenshots
+Any example can be played line by line, with every value drawn as it changes.
 
-*All screenshots use made-up sample data. The numbers in them are not results. Navigation is left out.*
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./images/watch-phone.svg">
+    <img alt="A program goes line by line. a and b are two names for one list, so appending to b also changes a. c is a copy and stays as it was. It prints 3 2." src="./images/watch.svg" width="840">
+  </picture>
+</p>
+
+*The two screens below use made-up sample data. The numbers in them are not results.*
 
 ### Practice that adapts
 
@@ -36,15 +55,19 @@ A wrong answer says what was misunderstood. The same idea returns a few question
 
 ![A practice question about copying a list. The chosen answer is marked, the right one is shown, and a note explains that a slice makes a real copy](images/practice.png)
 
-### A notebook that checks the work
+<details>
+<summary><strong>A notebook that checks the work</strong>: the input, what was expected and what came back</summary>
 
 The code runs in the browser. A failed check shows the input, what was expected and what came back.
 
 ![A notebook in dark mode with a five-line function. Two of four tests passed, and the first failing one shows expected and actual results](images/problem.png)
 
-## Hard problems and how I solved them
+</details>
 
-### 1. Choosing the next question without a black box
+## The details
+
+<details>
+<summary><strong>Choosing the next question without a black box</strong>: one number for each topic, replayed from every answer</summary>
 
 - For each topic the app keeps one number: how well it is known. A right answer raises it, a wrong one lowers it, and a surprise moves it more.
 - That number gives the chance of a right answer now, which decides the topic, the level and what to read next.
@@ -52,26 +75,55 @@ The code runs in the browser. A failed check shows the input, what was expected 
 - After three misses in a row the topic rests, and the app sends me back to the lesson.
 - After 20 answers it shows how well its predictions matched, so the model is judged too.
 
-### 2. Running a learner's code safely
+</details>
+
+<details>
+<summary><strong>Running a learner's code safely</strong>: a sandbox that reaches nothing</summary>
 
 - Python runs in a sandboxed frame that can't reach my files, the app's data or the internet.
 - The Python files are downloaded once and checked by hash. After that, lessons work offline.
 
-### 3. Content that can't be wrong quietly
+</details>
+
+<details>
+<summary><strong>Content that can't be wrong quietly</strong>: every example is run before it is published</summary>
 
 - Lessons, questions and solutions are built by a script that runs every example and compares it with the marked answer. One mismatch stops the build.
 - Practice comes from 219 question variants of 73 kinds, so a returning idea has new values.
 
-### 4. Changing it without breaking it
+</details>
+
+<details>
+<summary><strong>Changing it without breaking it</strong>: a new version runs beside the old one first</summary>
 
 - A new version is built beside the running one, previewed, and swapped in only when I say so.
 - Tests use throwaway databases, never the real one.
+
+</details>
+
+<details>
+<summary><strong>Built with</strong>: Next.js, FastAPI, PostgreSQL, and Python in the browser</summary>
+
+| | |
+|---|---|
+| **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS, CodeMirror 6 |
+| **Python in the browser** | Pyodide (WebAssembly), in a sealed frame |
+| **Backend** | Python, FastAPI, PostgreSQL |
+| **Coach** | Claude, with a daily token limit |
+| **Tests** | 140 on the server side and 147 for "Watch it run", all passing, plus browser checks of the main flows |
+
+</details>
+
+<details>
+<summary><strong>How the live demo relates to the app</strong>: 36 of the 219 questions, and the same rule</summary>
+
+The demo page is a small JavaScript copy of the rule that picks questions. I compared it with the app's own rule on 4,000 choices in 250 random sessions, and every choice was the same. The app also counts lessons and written programs, gives topics different weights, and waits days before it asks a known topic again.
+
+</details>
 
 ## Limits
 
 - One learner so far: me. I can't yet say how well it works for others.
 - The estimates are about single questions. They don't predict an exam result.
 
-## Contact
-
-For a walkthrough or questions, see my GitHub profile: [@yashk3105](https://github.com/yashk3105).
+Built with AI coding agents; I set the requirements, made the design decisions and reviewed the results. The source code is private. **A walkthrough is available on request** through my [GitHub profile](https://github.com/yashk3105).
