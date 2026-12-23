@@ -15,7 +15,7 @@
   <a href="#the-details">The details</a>
 </p>
 
-Mastery teaches Python through short lessons, a notebook that runs in the browser, and practice that adapts. The two learners in the picture start with the same questions. Then their answers take them to different places.
+Mastery teaches engineers through short lessons, a notebook that runs in the browser, and practice that adapts. It began with Python and now also covers SQL and data, machine learning, AI engineering and system design. The two learners in the picture start with the same questions. Then their answers take them to different places.
 
 [Answer a few questions yourself](https://yashk3105.github.io/mastery/) and watch what the app thinks you know, and why it asks the next one. Or let a perfect learner play, and then one who gets everything wrong.
 
@@ -72,6 +72,7 @@ The code runs in the browser. A failed check shows the input, what was expected 
 - For each topic the app keeps one number: how well it is known. A right answer raises it, a wrong one lowers it, and a surprise moves it more.
 - That number gives the chance of a right answer now, which decides the topic, the level and what to read next.
 - Nothing is stored as a score. Each request replays all answers in order, so a better rule applies to the whole history at once.
+- The learner can say how sure they are before answering. Sure and wrong moves the number one and a half times as far, and another version of that question returns two questions later.
 - After three misses in a row the topic rests, and the app sends me back to the lesson.
 - After 20 answers it shows how well its predictions matched, so the model is judged too.
 
@@ -89,7 +90,8 @@ The code runs in the browser. A failed check shows the input, what was expected 
 <summary><strong>Content that can't be wrong quietly</strong>: every example is run before it is published</summary>
 
 - Lessons, questions and solutions are built by a script that runs every example and compares it with the marked answer. One mismatch stops the build.
-- Practice comes from 219 question variants of 73 kinds, so a returning idea has new values.
+- Practice comes from 592 questions of 230 kinds, so a returning idea has new values. The app has 118 lessons.
+- Concept Studio has 20 animated explanations that can be changed and broken, from hash maps and recursion to attention and retrieval.
 
 </details>
 
@@ -110,14 +112,14 @@ The code runs in the browser. A failed check shows the input, what was expected 
 | **Python in the browser** | Pyodide (WebAssembly), in a sealed frame |
 | **Backend** | Python, FastAPI, PostgreSQL |
 | **Coach** | Claude, with a daily token limit |
-| **Tests** | 140 on the server side and 147 for "Watch it run", all passing, plus browser checks of the main flows |
+| **Tests** | Server tests, a test of every "Watch it run" example, and browser checks of the main flows, all on throwaway databases |
 
 </details>
 
 <details>
-<summary><strong>How the live demo relates to the app</strong>: 36 of the 219 questions, and the same rule</summary>
+<summary><strong>How the live demo relates to the app</strong>: 36 of the app's questions, and the rule it started with</summary>
 
-The demo page is a small JavaScript copy of the rule that picks questions. I compared it with the app's own rule on 4,000 choices in 250 random sessions, and every choice was the same. The app also counts lessons and written programs, gives topics different weights, and waits days before it asks a known topic again.
+The demo page is a small JavaScript copy of the first rule that picked questions. When I made it, I compared it with the app's own rule on 4,000 choices in 250 random sessions, and every choice was the same. The app has grown since: it also counts how sure the learner was and how long an answer took, counts lessons and written programs, gives topics different weights, and waits days before it asks a known topic again.
 
 </details>
 
