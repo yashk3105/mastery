@@ -111,7 +111,7 @@ The code runs in the browser. A failed check shows the input, what was expected 
 | **Frontend** | Next.js 16, React 19, TypeScript, Tailwind CSS, CodeMirror 6 |
 | **Python in the browser** | Pyodide (WebAssembly), in a sealed frame |
 | **Backend** | Python, FastAPI, PostgreSQL |
-| **Coach** | Claude, with a daily token limit |
+| **Coach** | An AI reviewer, with a daily token limit |
 | **Tests** | Server tests, a test of every "Watch it run" example, and browser checks of the main flows, all on throwaway databases |
 
 </details>
