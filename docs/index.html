@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mastery: practice that adapts</title><meta name="description" content="Answer a few Python questions and watch what the app thinks you know, and why it asks the next one.">
+<title>Mastery: training that shows what each person knows</title>
+<meta name="description" content="For anyone who trains engineers. Practice that picks the next question from each answer and shows what a person knows, topic by topic. Answer a few and watch it adapt.">
+<link rel="canonical" href="https://yashk3105.github.io/mastery/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mastery"><meta property="og:url" content="https://yashk3105.github.io/mastery/">
+<meta property="og:title" content="Mastery: training that shows what each person knows">
+<meta property="og:description" content="For anyone who trains engineers. Practice that picks the next question from each answer and shows what a person knows, topic by topic. Answer a few and watch it adapt.">
+<meta property="og:image" content="https://yashk3105.github.io/mastery/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mastery. Training that shows what each person knows, not who finished the course.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23163a42'/%3E%3Cpath d='M6 23l7-6 5 3 8-11' fill='none' stroke='%23f2b45c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>:root{--ink:#f3f6ef;--body:#bfd0cd;--mute:#9ab2b0;--amber:#f2b45c;--live:#7fd6b4;--coral:#ff9079;--blue:#a9c7ff;--plan:#5fa3ab;--line:#2f5e66;--face:#12343d;--well:rgb(12 35 41/.5);color-scheme:dark}
 *{box-sizing:border-box}html{background:#0c2329}
@@ -27,15 +34,34 @@ pre{margin:16px 0;background:#0a1c21;border:1px solid var(--line);border-radius:
 .know{display:grid;gap:18px;margin-top:18px}.know div.r{display:grid;gap:7px}.know .n{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}.know .n span{color:var(--mute);font-size:14.5px;font-variant-numeric:tabular-nums}.bar{position:relative;height:10px;border-radius:5px;background:#0a1c21;border:1px solid var(--line)}.bar b{position:absolute;inset:-1px auto -1px -1px;width:calc(var(--p)*100%);border-radius:5px;background:var(--live);transition:width .6s cubic-bezier(.2,.8,.3,1),background .3s}.bar.low b{background:var(--amber)}.bar.none b{background:var(--line)}.bar i{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:calc(var(--w)*100%);transition:left .6s;opacity:.55}.r.now .n{font-weight:650}.r.now .n::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);align-self:center;margin-right:-4px}.r .n strong{font-weight:inherit;margin-right:auto}
 .path{margin-top:16px}.path svg{display:block;width:100%;height:150px;margin-top:10px}.bots{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 @media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){.bots button{flex:1 1 100%}pre{font-size:14.500px}}
+/* first screen */
+main{padding-top:0}
+.bar1{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;border-bottom:1px solid var(--line)}
+.name{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:18px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}.name svg{width:26px;height:26px;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.bar1 div{display:flex;align-items:center;gap:20px;font-size:14.5px;color:var(--mute);white-space:nowrap}.bar1 a{padding:11px 0}.bar1 a span{white-space:pre}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px 56px;align-items:center;padding:26px 0 24px}
+.eyebrow{color:var(--amber);font-size:15px;font-weight:600;margin-bottom:8px}
+h1{font-size:36px;line-height:1.12}.lead{margin-top:12px;font-size:17px;max-width:58ch}
+.task1{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin:0 0 14px;padding-top:16px;border-top:1px solid var(--line)}.task1 h2{font-size:20px;color:var(--amber);letter-spacing:-.01em}.task1 p{font-size:15px;color:var(--body)}
+.ev{display:grid;gap:12px;border:1px solid var(--line);border-radius:14px;background:var(--well);padding:18px 20px}.ev dl{display:flex;gap:32px;margin:0}.ev dl div{display:flex;flex-direction:column-reverse}.ev dd{margin:0;color:var(--ink);font-size:38px;font-weight:650;letter-spacing:-.035em;line-height:1.1;margin-left:-2px;font-variant-numeric:tabular-nums}.ev dt{font-size:15.5px}.ev p{display:flex;gap:10px;align-items:center;font-size:15.5px;color:var(--ink);border-top:1px solid var(--line);padding-top:12px}.ev p svg{flex:none;width:18px;height:18px}
+.play{margin-top:0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){main{padding-top:0}.bar1{min-height:52px;gap:10px}.bar1 div{gap:12px;font-size:14px}.hero{gap:16px;padding:18px 0 16px}.eyebrow{font-size:14.5px;margin-bottom:6px}h1{font-size:27px}.lead{font-size:16px;margin-top:8px;line-height:1.45}.task1{padding-top:12px;margin-bottom:12px}.task1 h2{font-size:18px;line-height:1.3}}
+@media(max-width:480px){.bar1 a span{display:none}}
+@media(max-width:860px){.ev{padding:12px 14px;gap:8px}.ev dd{font-size:28px}.ev p{font-size:15px;padding-top:8px;line-height:1.35}}
 </style></head><body><main>
-<h1>What should you be asked next?</h1>
-<p class="lead">Answer a few Python questions. After each one, the app changes its mind about what you know and picks the next question from that. No AI is involved, only arithmetic.</p>
+<header class="bar1"><span class="name"><svg aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#163a42"/><path d="M6 23l7-6 5 3 8-11" fill="none" stroke="#f2b45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Mastery</span><div><span class="pp">Personal project</span><a href="https://github.com/yashk3105/mastery"><span>Details on </span>GitHub</a></div></header>
+<div class="hero"><div><p class="eyebrow">For anyone who trains engineers</p>
+<h1>Training that shows what each person knows, not who finished the course.</h1>
+<p class="lead">Short lessons, and practice that picks the next question from each answer. From Python and SQL to AI engineering and system design.</p></div>
+<div class="ev"><dl><div><dt>lessons</dt><dd>118</dd></div><div><dt>practice questions</dt><dd>592</dd></div></dl><p><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.500l4 4 8-9" fill="none" stroke="#7fd6b4" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Every example is run before it is published</p></div></div>
+<div class="task1"><h2>Answer a few questions and watch it adapt.</h2><p>This page asks about Python. No AI is involved, only arithmetic.</p></div>
 <div class="play"><section class="card" id="quiz" aria-live="polite"></section>
 <section class="card"><h2>What it thinks you know</h2><p class="mute">The chance that you'd get a medium question right, for each topic. The thin line is where it was before.</p><div class="know" id="know"></div></section></div>
 <section class="card path"><h2>Your path</h2><p class="mute" id="ptext"></p><svg id="path" role="img" aria-label="The level of each question so far, and whether the answer was right"></svg>
 <div class="bots"><span class="mute">Or let someone else play 12 questions:</span><button data-bot="all">Gets everything right</button><button data-bot="easy">Gets only the easy ones</button><button data-bot="none">Gets everything wrong</button><button id="reset">Start again</button></div></section>
 <footer><p><a href="https://github.com/yashk3105/mastery">About Mastery</a></p>
-<p>These are 36 of the 219 practice questions in the app, and the same rule for choosing them. The app also counts lessons and written programs, and waits days before it asks a known topic again. Nothing you do here is saved or sent anywhere.</p>
+<p>These are 36 of the app's 592 practice questions, and the rule it started with for choosing them. The app also counts lessons and written programs, and waits days before it asks a known topic again. Nothing you do here is saved or sent anywhere.</p>
 <p>This is a personal project. It isn't connected to, sponsored by or endorsed by any employer, past or present.</p></footer>
 </main>
 <script type="module">
